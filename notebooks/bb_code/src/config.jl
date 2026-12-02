@@ -3,16 +3,16 @@
 """
 function setup_cosmology_grid(;
     cosmo  = bb.FlatΛCDM(),
-    N      = 2^15 + 1,
+    N      = 2^5 + 1,
     Nk     = 150,
     Nkp    = 150,
     Nkpp   = 150,
     n_cheb = 100
 )
     # background quantities
-    z_b      = npzread("bb_code/data/background/z.npy")
-    x_b      = npzread("bb_code/data/background/chi.npy")
-    n5k_bins = npzread("bb_code/data/dNdzs_fullwidth.npz")
+    z_b      = npzread("/Users/anvi/Desktop/3D_powerspectrum/3D_Angular_Power_Spectrum/notebooks/bb_code/data/background/z.npy")
+    x_b      = npzread("/Users/anvi/Desktop/3D_powerspectrum/3D_Angular_Power_Spectrum/notebooks/bb_code/data/background/chi.npy")
+    n5k_bins = npzread("/Users/anvi/Desktop/3D_powerspectrum/3D_Angular_Power_Spectrum/notebooks/bb_code/data/background/dNdzs_fullwidth.npz")
     
     # Akima interpolations
     z_of_χ   = DataInterpolations.AkimaInterpolation(z_b, x_b)
