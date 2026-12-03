@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Demo interattiva del 3D Angular Power Spectrum con risultati pre-calcolati.">
+    <title>Beyond BLAST — 3D Angular Power Spectrum</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <script src="assets/demo.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="wordmark" href="#inizio">BEYOND <span>BLAST</span></a>
+      <nav aria-label="Navigazione principale">
+        <a href="#esplora">Esplora</a>
+        <a href="#run">Run</a>
+        <a href="#documenti">Documenti</a>
+      </nav>
+    </header>
+
+    <main id="inizio">
+      <section class="hero">
+        <p class="eyebrow">3D ANGULAR POWER SPECTRUM</p>
+        <h1>Dal volume cosmologico<br>allo spazio armonico.</h1>
+        <p class="intro">
+          Beyond BLAST estende il calcolo del power spectrum angolare includendo la dipendenza
+          dai modi tridimensionali. Esplora qui una selezione di risultati già calcolati:
+          la demo non esegue Julia e non richiede un backend.
+        </p>
+        <a class="button-link" href="#esplora">Esplora i risultati <span aria-hidden="true">↓</span></a>
+        <div class="hero-mark" aria-hidden="true">ℓ</div>
+      </section>
+
+      <section class="explorer section-wrap" id="esplora">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">VISUALIZZATORE</p>
+            <h2>Una run, viste diverse.</h2>
+          </div>
+          <p class="section-note">Passa il puntatore sui dati per i valori. Trascina per spostarti; usa la rotella per zoomare.</p>
+        </div>
+
+        <div class="viewer">
+          <div class="controls" aria-label="Controlli del grafico">
+            <label>
+              Visualizzazione
+              <select id="viewMode">
+                <option value="heatmap">Heatmap Sℓ(k, k′)</option>
+                <option value="evolution">Evoluzione Sℓ per k = k′</option>
+                <option value="reference">Figure originali della run</option>
+              </select>
+            </label>
+
+            <label id="ellControl">
+              Slice di ℓ
+              <select id="ellSlice"></select>
+            </label>
+
+            <label id="kControl" class="is-hidden">
+              Indice k = k′ <span id="kIndexLabel"></span>
+              <input id="kIndex" type="range" min="0" max="149" value="89">
+            </label>
+
+            <label id="referenceControl" class="is-hidden">
+              Figura
+              <select id="referenceSelect">
+                <option value="heatmap-log.png">Heatmap Sℓ — scala log</option>
+                <option value="heatmap-linear.png">Heatmap Sℓ — scala lineare</option>
+                <option value="ell-evolution.png">Evoluzione diagonale di Sℓ</option>
+                <option value="w-kernel.png">Kernel W(z)</option>
+              </select>
+            </label>
+            <button id="resetZoom" class="reset-button" type="button">Reimposta zoom</button>
+          </div>
+
+          <div id="chartPanel" class="chart-panel">
+            <div class="chart-title">
+              <div>
+                <h3 id="chartTitle">Heatmap Sℓ(k, k′)</h3>
+                <p id="chartDescription">Slice pre-calcolata; ℓ selezionabile tra i valori esportati.</p>
+              </div>
+              <span class="chart-badge">DATI LOCALI</span>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="chart" role="img" aria-label="Grafico interattivo dei risultati"></canvas>
+              <div id="tooltip" class="tooltip" role="status" aria-live="polite"></div>
+            </div>
+            <div class="chart-footer">
+              <span id="chartStatus"></span>
+              <span>Rotella: zoom · trascina: sposta</span>
+            </div>
+          </div>
+
+          <div id="referencePanel" class="reference-panel is-hidden">
+            <img id="referenceImage" alt="Figura pre-calcolata della run" src="assets/heatmap-log.png">
+            <p>Anteprima statica esportata dalla run. Usa i controlli interattivi per esplorare i dati numerici.</p>
+          </div>
+        </div>
+        <noscript>Per usare i controlli interattivi è necessario abilitare JavaScript.</noscript>
+        <details class="regeneration">
+          <summary>Rigenerare gli asset della demo</summary>
+          <p>Con Python 3, NumPy e Pillow installati, esegui <code>python3 demo/generate_data.py</code> dalla root del repository. Lo script legge la run selezionata e aggiorna solo i dati e le figure inclusi in <code>demo/</code>.</p>
+        </details>
+      </section>
+
+      <section class="run-section section-wrap" id="run">
+        <div>
+          <p class="eyebrow">DETTAGLI DEL CALCOLO</p>
+          <h2>La run in breve.</h2>
+          <p class="run-copy">Risultati pre-calcolati della run del 3 dicembre 2026. Gli asset inclusi contengono solo le slice mostrate e le curve diagonali usate dalla demo.</p>
+        </div>
+        <dl class="run-grid">
+          <div><dt>Punti d’integrazione, N</dt><dd>32.769</dd></div>
+          <div><dt>Nodi di Chebyshev</dt><dd>100</dd></div>
+          <div><dt>Valori di ℓ</dt><dd>100 <small>da 2 a 200</small></dd></div>
+          <div><dt>Griglie Nk / Nkp / Nkpp</dt><dd>150 / 150 / 150</dd></div>
+          <div><dt>Intervallo χ</dt><dd>26 – 7.000 <small>Mpc/h</small></dd></div>
+          <div><dt>Intervallo k</dt><dd>0,000357 – 15,385 <small>h/Mpc</small></dd></div>
+        </dl>
+      </section>
+
+      <section class="documents section-wrap" id="documenti">
+        <div>
+          <p class="eyebrow">APPROFONDIMENTI</p>
+          <h2>Progetto e documenti.</h2>
+        </div>
+        <div class="document-links">
+          <a href="https://github.com/anvi-git/3D_Angular_Power_Spectrum" target="_blank" rel="noopener noreferrer">
+            <span>Codice sorgente</span><span aria-hidden="true">↗</span>
+          </a>
+          <a href="../pdf/Report_MPMSSIA_Antonio_Viscusi.pdf" target="_blank" rel="noopener noreferrer">
+            <span>Relazione di progetto <small>PDF</small></span><span aria-hidden="true">↗</span>
+          </a>
+          <a href="../pptx/Beyond_BLAST.pdf" target="_blank" rel="noopener noreferrer">
+            <span>Presentazione Beyond BLAST <small>PDF</small></span><span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>Beyond BLAST · 3D Angular Power Spectrum</span>
+      <span>Demo statica · nessun calcolo nel browser</span>
+    </footer>
+  </body>
+</html>
