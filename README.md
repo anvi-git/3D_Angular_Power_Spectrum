@@ -16,6 +16,10 @@ Open the notebook with a Julia kernel. Its setup searches upward from the kernel
 
 By default, `reuse = false` computes `W_tilde` from scratch. Setting it to `true` requires `notebooks/bb_code/data/precomputed/W_tilde.npy`. Run outputs are written under `out/runs/` relative to the notebook kernel's working directory.
 
+## Run without local Julia
+
+Use GitHub Codespaces: open the repository on GitHub, choose **Code → Codespaces → Create codespace**, then open `notebooks/main_nb.ipynb`. The Dev Container installs Julia 1.10, instantiates the project, and registers the `Julia (Beyond-BLAST)` notebook kernel. Select that kernel to run the notebook. The initial setup downloads packages and may take several minutes; full calculations can require substantial memory.
+
 ## Project files
 
 - `notebooks/bb_code/src/`: Julia implementation; `bb.jl` loads the modules used by the notebook.
