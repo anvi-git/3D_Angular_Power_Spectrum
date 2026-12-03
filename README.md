@@ -2,6 +2,10 @@
 
 This project extends the [BLAST code](https://github.com/sofiachiarenza/blast_paper) to compute the 3D angular power spectrum. Background on the original BLAST work: [Chiarenza et al. (2024)](https://arxiv.org/abs/2410.03632).
 
+## Interactive demo
+
+[Open the live demo](https://anvi-git.github.io/3D_Angular_Power_Spectrum/demo/) to view the precomputed figures. It is a static page and does not require Julia.
+
 ## Run the notebook
 
 The workflow is in [`notebooks/main_nb.ipynb`](notebooks/main_nb.ipynb). It uses Julia; the committed manifest was generated with Julia 1.10.11.
