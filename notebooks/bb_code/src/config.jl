@@ -10,9 +10,10 @@ function setup_cosmology_grid(;
     n_cheb = 100
 )
     # background quantities
-    z_b      = npzread("/Users/anvi/Desktop/3D_powerspectrum/3D_Angular_Power_Spectrum/notebooks/bb_code/data/background/z.npy")
-    x_b      = npzread("/Users/anvi/Desktop/3D_powerspectrum/3D_Angular_Power_Spectrum/notebooks/bb_code/data/background/chi.npy")
-    n5k_bins = npzread("/Users/anvi/Desktop/3D_powerspectrum/3D_Angular_Power_Spectrum/notebooks/bb_code/data/background/dNdzs_fullwidth.npz")
+    data_dir = normpath(joinpath(@__DIR__, "..", "data", "background"))
+    z_b      = npzread(joinpath(data_dir, "z.npy"))
+    x_b      = npzread(joinpath(data_dir, "chi.npy"))
+    n5k_bins = npzread(joinpath(data_dir, "dNdzs_fullwidth.npz"))
     
     # Akima interpolations
     z_of_χ   = DataInterpolations.AkimaInterpolation(z_b, x_b)

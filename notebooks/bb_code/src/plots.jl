@@ -103,7 +103,8 @@ end
 function plot_theory_Pk(
     grid_data,
     plot_theme;
-    pk_file = "/Users/anvi/Desktop/3D_powerspectrum/3D_Angular_Power_Spectrum/notebooks/bb_code/data/background/pk.npz",
+    data_dir = normpath(joinpath(@__DIR__, "..", "data", "background")),
+    pk_file = joinpath(data_dir, "pk.npz"),
     χ1::Float64 = 1000.0,
     χ2::Float64 = 1000.0
 )
