@@ -1,0 +1,20 @@
+[
+  {
+    "file": "heatmap-log.png",
+    "title": "Sℓ heatmap — logarithmic scale",
+    "alt": "Original S ell heatmap with logarithmic axes",
+    "caption": "Original Sℓ heatmap with logarithmic axes."
+  },
+  {
+    "file": "ell-evolution.png",
+    "title": "Diagonal Sℓ evolution",
+    "alt": "Original normalized diagonal S ell evolution figure",
+    "caption": "Original normalized diagonal Sℓ evolution figure."
+  },
+  {
+    "file": "w-kernel.png",
+    "title": "W(z) kernel",
+    "alt": "Original W of z kernel figure",
+    "caption": "Original W(z) kernel figure."
+  }
+]
