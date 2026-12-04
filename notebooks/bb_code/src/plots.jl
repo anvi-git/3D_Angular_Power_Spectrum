@@ -14,6 +14,12 @@
 # - `hist_kp`: Histogram of the k' grid points.
 # - `hist_kpp`: Histogram of the k'' grid points.
 
+"""
+    plot_k_grids(k_grid, kp_grid, kpp_grid; output_dir, plot_style=Dict())
+
+Plot and save distributions of the three wavenumber grids. Return the
+individual histograms.
+"""
 function plot_k_grids(k_grid::AbstractVector, kp_grid::AbstractVector, kpp_grid::AbstractVector;
                       output_dir::AbstractString, plot_style::AbstractDict = Dict())
 
@@ -55,6 +61,12 @@ function plot_k_grids(k_grid::AbstractVector, kp_grid::AbstractVector, kpp_grid:
     return hist_k_log, hist_k, hist_kp, hist_kpp
 end
 
+"""
+    plot_heatmaps(W_final_gal, k_grid, kp_grid, plot_theme, paths; il=1)
+
+Plot the normalized galaxy kernel for multipole index `il` on linear and
+logarithmic wavenumber axes. Return the plots and tick values.
+"""
 function plot_heatmaps(
     W_final_gal,
     k_grid,
@@ -100,6 +112,12 @@ function plot_heatmaps(
     return (; p1, p2, xticks_vals, yticks_vals)
 end
 
+"""
+    plot_theory_Pk(grid_data, plot_theme; data_dir, pk_file, χ1=1000.0, χ2=1000.0)
+
+Load and interpolate the linear and nonlinear matter power spectra at
+distances `χ1` and `χ2`, then return their plot, values, and interpolators.
+"""
 function plot_theory_Pk(
     grid_data,
     plot_theme;
@@ -132,11 +150,23 @@ function plot_theory_Pk(
     InterpPmm_nl = scale(InterpPmm_nl, x_pk, y_pk)
     InterpPmm_nl = Interpolations.extrapolate(InterpPmm_nl, Line())
 
+    """
+        power_spectrum(k, χ1, χ2)
+
+    Interpolate the linear matter power spectrum at `χ1` and `χ2` and return
+    the geometric mean.
+    """
     power_spectrum(k, χ1, χ2) = @. sqrt(
         10^InterpPmm(grid_data.z_of_χ(χ1), log10(k)) *
         10^InterpPmm(grid_data.z_of_χ(χ2), log10(k))
     )
 
+    """
+        power_spectrum_nl(k, χ1, χ2)
+
+    Interpolate the nonlinear matter power spectrum at `χ1` and `χ2` and
+    return the geometric mean.
+    """
     power_spectrum_nl(k, χ1, χ2) = @. sqrt(
         10^InterpPmm_nl(grid_data.z_of_χ(χ1), log10(k)) *
         10^InterpPmm_nl(grid_data.z_of_χ(χ2), log10(k))
@@ -173,6 +203,13 @@ function plot_theory_Pk(
     return (; p, k_1k, pk_lin_vals, pk_nl_vals, InterpPmm, InterpPmm_nl, power_spectrum, power_spectrum_nl)
 end
 
+"""
+    plot_Sl_kp_kpp(grids, S_lkk_gg, grid_data, paths, plot_theme; i=150, j=150,
+                   save_fig=true, showfig=false)
+
+Plot `S_ℓ` across multipoles for the selected wavenumber indices `i` and `j`.
+Optionally save or display the plot.
+"""
 function plot_Sl_kp_kpp(grids, S_lkk_gg, grid_data, paths, plot_theme; 
                          i::Int=150, j::Int=150, save_fig::Bool=true, showfig::Bool=false)
     
@@ -215,6 +252,13 @@ function plot_Sl_kp_kpp(grids, S_lkk_gg, grid_data, paths, plot_theme;
     return p
 end
 
+"""
+    plot_Sl_fixed_l_kpp(grids, S_lkk_gg, grid_data, paths, plot_theme; il=1,
+                        ikpp=5, save_fig=true, showfig=false)
+
+Plot `S_ℓ` versus the first wavenumber at fixed multipole index `il` and
+second-wavenumber index `ikpp`. Optionally save or display the plot.
+"""
 function plot_Sl_fixed_l_kpp(grids, S_lkk_gg, grid_data, paths, plot_theme; 
                             il::Int=1, ikpp::Int=5, save_fig::Bool=true, showfig::Bool=false)
     
@@ -259,6 +303,14 @@ function plot_Sl_fixed_l_kpp(grids, S_lkk_gg, grid_data, paths, plot_theme;
     return p
 end
 
+"""
+    plot_Sl_fixed_l_varying_k(grids, S_lkk_gg, grid_data, paths, plot_theme;
+                              il=1, step=20, normalize=true, save_fig=true,
+                              showfig=false)
+
+Plot `S_ℓ` versus the first wavenumber for sampled second-wavenumber indices
+at fixed multipole index `il`. Optionally normalize, save, or display it.
+"""
 function plot_Sl_fixed_l_varying_k(grids, S_lkk_gg, grid_data, paths, plot_theme; 
                                    il::Int=1, step::Int=20, normalize::Bool=true, 
                                    save_fig::Bool=true, showfig::Bool=false)
@@ -327,6 +379,14 @@ function plot_Sl_fixed_l_varying_k(grids, S_lkk_gg, grid_data, paths, plot_theme
     return p
 end
 
+"""
+    animate_Sl_fixed_l_varying_k(grids, S_lkk_gg, grid_data, paths, plot_theme;
+                                 il=1, step=20, normalize=false, fps=1,
+                                 save_fig=true, showfig=false)
+
+Animate `S_ℓ` curves across sampled second-wavenumber indices at fixed
+multipole index `il`. Optionally normalize, save, or display the animation.
+"""
 function animate_Sl_fixed_l_varying_k(grids, S_lkk_gg, grid_data, paths, plot_theme; 
                                        il::Int=1, step::Int=20, normalize::Bool=false, 
                                        fps::Int=1, save_fig::Bool=true, showfig::Bool=false)
@@ -378,6 +438,14 @@ function animate_Sl_fixed_l_varying_k(grids, S_lkk_gg, grid_data, paths, plot_th
     return anim
 end
 
+"""
+    plot_Sl_fixed_kpp_varying_l(grids, S_lkk_gg, grid_data, paths, plot_theme;
+                                ipp=4, step=20, normalize=false, save_fig=true,
+                                showfig=false)
+
+Plot `S_ℓ` versus the first wavenumber at a fixed second-wavenumber index
+`ipp`, sampling multipoles according to `step`.
+"""
 function plot_Sl_fixed_kpp_varying_l(grids, S_lkk_gg, grid_data, paths, plot_theme; 
                                      ipp::Int=4, step::Int=20, normalize::Bool=false, 
                                      save_fig::Bool=true, showfig::Bool=false)
@@ -433,6 +501,14 @@ end
 
 using Plots
 
+"""
+    animate_Sl_fixed_kpp_varying_l(grids, S_lkk_gg, grid_data, paths, plot_theme;
+                                   ipp=140, step=30, normalize=false, fps=1,
+                                   save_fig=true, showfig=false)
+
+Animate `S_ℓ` versus the first wavenumber across sampled multipoles at fixed
+second-wavenumber index `ipp`.
+"""
 function animate_Sl_fixed_kpp_varying_l(grids, S_lkk_gg, grid_data, paths, plot_theme; 
                                         ipp::Int=140, step::Int=30, normalize::Bool=false, 
                                         fps::Int=1, save_fig::Bool=true, showfig::Bool=false)
@@ -488,6 +564,13 @@ function animate_Sl_fixed_kpp_varying_l(grids, S_lkk_gg, grid_data, paths, plot_
     return anim
 end
 
+"""
+    plot_l_lplus1_Sl(grids, S_lkk_gg, grid_data, paths, plot_theme; ip=150,
+                     ipp=150, save_fig=true, showfig=false)
+
+Plot `ℓ(ℓ+1)S_ℓ` for the selected wavenumber indices `ip` and `ipp`.
+Optionally save or display the plot.
+"""
 function plot_l_lplus1_Sl(grids, S_lkk_gg, grid_data, paths, plot_theme; 
                           ip::Int=150, ipp::Int=150, save_fig::Bool=true, showfig::Bool=false)
     
@@ -528,6 +611,14 @@ function plot_l_lplus1_Sl(grids, S_lkk_gg, grid_data, paths, plot_theme;
     return p
 end
 
+"""
+    plot_Sl_diagonal_ell_evolution(grids, S_lkk_gg, grid_data, paths,
+                                   plot_theme; nshow=100, normalize=true,
+                                   save_fig=true, showfig=false)
+
+Plot the diagonal `S_ℓ(k,k)` curves for up to `nshow` sampled multipoles.
+Optionally normalize, save, or display the plot.
+"""
 function plot_Sl_diagonal_ell_evolution(grids, S_lkk_gg, grid_data, paths, plot_theme; 
                                        nshow::Int=100, normalize::Bool=true, 
                                        save_fig::Bool=true, showfig::Bool=false)

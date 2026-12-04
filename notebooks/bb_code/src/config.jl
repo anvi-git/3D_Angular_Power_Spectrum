@@ -1,5 +1,12 @@
 """
     setup_cosmology_grid(; cosmo, N, Nk, Nkp, Nkpp, n_cheb) -> NamedTuple
+
+Load the background cosmology data and build the distance, redshift,
+multipole, and wavenumber grids used by a run.
+
+Keyword arguments configure the cosmological model and grid sizes.
+Returns a named tuple containing the loaded data, interpolations, grids,
+and their bounds.
 """
 function setup_cosmology_grid(;
     cosmo  = bb.FlatΛCDM(),

@@ -1,7 +1,8 @@
 ## BELOW: from BLAST
 """
     get_clencurt_grid(kmin::Number, kmax::Number, N::Number)
-Return the integration points in k. They are a set of 'N' Chebyshev points rescaled between 'kmin' and 'kmax'.
+
+Return `N` Clenshaw-Curtis nodes rescaled to the interval `[kmin, kmax]`.
 """
 function get_clencurt_grid(kmin::Number, kmax::Number, N::Number)
     x = FastTransforms.clenshawcurtisnodes(Float64, N)
@@ -10,9 +11,10 @@ function get_clencurt_grid(kmin::Number, kmax::Number, N::Number)
 end
 
 """
-    get_clencurt_weights(kmin::Number, kmax::Number, N::Number)
-Return the set of 'N' weights needed to perform the integration with the Clenshaw-Curtis quadrature rule.
-The weights are rescaled between 'kmin' and 'kmax'.  
+    get_clencurt_weights(Xmin::Number, Xmax::Number, N::Number)
+
+Return `N` Clenshaw-Curtis quadrature weights rescaled for the interval
+`[Xmin, Xmax]`.
 """
 function get_clencurt_weights(Xmin::Number, Xmax::Number, N::Number)
     CC_obj = FastTransforms.chebyshevmoments1(Float64, N)
@@ -23,9 +25,14 @@ function get_clencurt_weights(Xmin::Number, Xmax::Number, N::Number)
 end
 ## ABOVE: from BLAST
 
+"""
+    make_k_grids(kmin, kmax, Nk, Nkp, Nkpp; sorting=false, output_dir=nothing)
+
+Create logarithmically spaced `k`, `kp`, and `kpp` grids and return them with
+the `sorting` setting. Optionally append progress and grid details to a run log.
+"""
 function make_k_grids(kmin, kmax, Nk, Nkp, Nkpp; sorting=false, output_dir=nothing)   
 
-    # Log di inizio operazione (se output_dir è fornito)
     if !isnothing(output_dir)
         append_to_log(output_dir, "Generating k_grid, kp_grid, kpp_grid.")
         append_to_log(output_dir, "Parameters: kmin=$kmin, kmax=$kmax, Nk=$Nk, Nkp=$Nkp, Nkpp=$Nkpp, sorting=$sorting")
@@ -50,6 +57,12 @@ function make_k_grids(kmin, kmax, Nk, Nkp, Nkpp; sorting=false, output_dir=nothi
     )
 end
 
+"""
+    compute_W(ℓ, xmin, xmax, Nk, Nkp, n_cheb, N, k_grid, kp_grid, sorting)
+
+Compute the Chebyshev-weighted spherical-Bessel integral for multipole `ℓ`.
+Returns an array with dimensions `(Nk, Nkp, n_cheb, 1)`.
+"""
 function compute_W(ℓ::Number, xmin::Number, xmax::Number,
                              Nk::Int, Nkp::Int, n_cheb::Int, N::Int, k_grid::AbstractVector, kp_grid::AbstractVector, sorting::Bool)
     if xmin >= xmax
@@ -88,6 +101,13 @@ function compute_W(ℓ::Number, xmin::Number, xmax::Number,
     return T_tilde
 end
 
+"""
+    compute_jl(ℓ, xmin, xmax, Nk, n_cheb, N, k_grid, sorting)
+
+Evaluate the first `n_cheb` Chebyshev basis functions and spherical Bessel
+functions of order `ℓ` on the Clenshaw-Curtis integration grid. Returns the
+basis and Bessel-value matrices.
+"""
 function compute_jl(ℓ::Number, xmin::Number, xmax::Number, 
                                  Nk::Int, n_cheb::Int, N::Integer, k_grid::AbstractVector, sorting::Bool)
                              
@@ -118,8 +138,20 @@ function compute_jl(ℓ::Number, xmin::Number, xmax::Number,
     return T, Bessel
 end 
 
+"""
+    analyze_W_cheb(grid_data, x_cheb, W_x, W_cheb, c_cheb, grids, bb, paths, plot_theme)
+
+Compare the Chebyshev approximation of the galaxy kernel with its direct
+evaluation, save diagnostic plots, and return error metrics and plot objects.
+"""
 function analyze_W_cheb(grid_data, x_cheb, W_x, W_cheb, c_cheb, grids, bb, paths, plot_theme)
 
+    """
+        cheb_eval_partial(coeffs, x, xmin, xmax, ntrunc)
+
+    Evaluate a Chebyshev series using coefficients through order `ntrunc` on
+    `[xmin, xmax]`.
+    """
     function cheb_eval_partial(coeffs, x, xmin, xmax, ntrunc)
         t = @. (2*x - (xmax + xmin)) / (xmax - xmin)
         T0 = ones(length(x))

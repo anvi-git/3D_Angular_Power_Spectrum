@@ -2,7 +2,17 @@ import Cosmology: AbstractCosmology
 import PhysicalConstants.CODATA2018: c_0 # speed of light in m/s
 const C_LIGHT = c_0.val * 10^(-3) #speed of light in Km/s
 
+"""
+    heath_integral(cosmo, z; output_dir=nothing)
+
+Evaluate the unnormalized growth-factor integral from redshift `z` to infinity.
+"""
 function heath_integral(cosmo, z; output_dir::Union{AbstractString, Nothing} = nothing)
+    """
+        integrand(zp)
+
+    Return the growth-integral integrand at redshift `zp`.
+    """
     integrand(zp) = (1.0 + zp) / (bb.compute_adimensional_hubble_factor(zp, cosmo)^3)
     integral_val, _ = quadgk(integrand, z, Inf, rtol=1e-10)
     Ez = bb.compute_adimensional_hubble_factor(z, cosmo)
@@ -11,6 +21,12 @@ function heath_integral(cosmo, z; output_dir::Union{AbstractString, Nothing} = n
     return res
 end
 
+"""
+    compute_growth_factor(cosmo, z; output_dir=nothing)
+
+Compute the growth factor at each redshift in `z`, normalized to unity at
+redshift zero. Optionally append progress messages to the run log.
+"""
 function compute_growth_factor(cosmo, z; output_dir::Union{AbstractString, Nothing} = nothing)
     if !isnothing(output_dir)
         append_to_log(output_dir, "=== Starting growth factor computation ===")
@@ -21,6 +37,13 @@ function compute_growth_factor(cosmo, z; output_dir::Union{AbstractString, Nothi
     return D_array
 end
 
+"""
+    compute_Wx(x, z, cosmo; output_dir, plot_style=Dict())
+
+Compute the galaxy prefactor on the supplied distance and redshift grids,
+save diagnostic plots and the `W_x` array, and return `W_x`, bias, growth,
+Hubble-factor, and normalized number-density arrays.
+"""
 function compute_Wx(
     x::AbstractVector,
     z::AbstractVector,
@@ -147,6 +170,13 @@ bb.append_to_log(output_dir, "Normalized kernel plot saved.")
     return W_x, bz_array, D_growth_array, Hubble_array, n_chi_norm
 end
 
+"""
+    compute_Wcheb(xmin, xmax, n_cheb, z, x, bias, growth, Hubble_param,
+                  n_chi_norm; output_dir, sorting)
+
+Interpolate the kernel components onto Chebyshev nodes and compute the
+galaxy prefactor there. Return the prefactor values and their distance nodes.
+"""
 function compute_Wcheb(
     xmin::Number, 
     xmax::Number, 
@@ -208,6 +238,12 @@ function compute_Wcheb(
     return W_cheb, chi_cheb_nodes
 end
 
+"""
+    compute_c_cheb(W_vals; output_dir, sorting=true)
+
+Compute Chebyshev coefficients for `W_vals` using an FFT-based transform,
+save them to the run output, and return the coefficient vector.
+"""
 function compute_c_cheb(W_vals::AbstractVector; output_dir::AbstractString, sorting::Bool = true)
     append_to_log(output_dir, "=== compute_c_cheb ===")
     append_to_log(output_dir, "Planning FFT transformation for Chebyshev coefficients (sorting=$sorting)...")

@@ -1,3 +1,9 @@
+"""
+    setup_output_directories()
+
+Create a timestamped run directory and its plot and quantity subdirectories.
+Return a named tuple containing the paths to those directories.
+"""
 function setup_output_directories()
     timestamp = Dates.format(now(), "yyyy_mm_dd_HHMMSS")
     
@@ -45,8 +51,8 @@ end
 """
     save_run_config(output_dir, N, xmin, xmax, zmin, zmax, kmin, kmax, n_cheb, ℓ, Nk, Nkp, Nkpp, x, z, k_grid, kp_grid, kpp_grid, sorting)
 
-Crea un file `config.txt` nella cartella di output specificata, salvando tutti i metadati
-e i parametri strutturali del run corrente.
+Write run parameters and grid information to `output_info.txt`, then log the
+run start time. Return the ordered parameter collection.
 """
 function save_run_config(
     output_dir, N, xmin, xmax, zmin, zmax, kmin, kmax, n_cheb, ℓ, Nk, Nkp, Nkpp, 
@@ -97,6 +103,8 @@ end
 
 """
     append_to_log(output_dir, message)
+
+Append `message` to the run's `output_info.txt` log with the current time.
 """
 function append_to_log(output_dir, message::String)
     log_file = joinpath(output_dir, "output_info.txt")

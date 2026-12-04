@@ -1,7 +1,10 @@
 using Plots
 
 """
-    setup_plot_theme() -> NamedTuple
+    setup_plot_theme(; paper=false) -> NamedTuple
+
+Return shared plot dimensions, margins, typography, palette, and style settings.
+Set `paper=true` to use higher-resolution output.
 """
 function setup_plot_theme(; paper = false)
     # dimensions and resolution
