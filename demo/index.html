@@ -13,6 +13,7 @@
       <a class="wordmark" href="#home">BEYOND <span>BLAST</span></a>
       <nav aria-label="Main navigation">
         <a href="#figures">Figures</a>
+        <a href="#code">Code</a>
         <a href="#run">Run</a>
         <a href="#documents">Documents</a>
       </nav>
@@ -28,7 +29,42 @@
           neither Julia nor a remote service.
         </p>
         <a class="button-link" href="#figures">Browse the figures <span aria-hidden="true">↓</span></a>
-        <div class="hero-mark" aria-hidden="true">ℓ</div>
+      </section>
+
+      <section class="code-section section-wrap" id="code">
+        <div>
+          <p class="eyebrow">IMPLEMENTATION OVERVIEW</p>
+          <h2>How the code works.</h2>
+        </div>
+        <div class="code-copy">
+          <p>
+            The calculation runs in Julia from <code>notebooks/main_nb.ipynb</code>.
+            Its reusable functions are organized in <code>notebooks/bb_code/src/</code>
+            and loaded by <code>bb.jl</code>, separating cosmology setup, interpolation,
+            numerical integration, Chebyshev/FFT methods, and plotting from the notebook
+            that coordinates the workflow.
+          </p>
+          <p>
+            The notebook reads bundled background data: redshift and comoving-distance
+            grids (<code>z.npy</code> and <code>chi.npy</code>) and redshift-bin data
+            (<code>dNdzs_fullwidth.npz</code>). It builds calculation grids, evaluates
+            the galaxy kernel, approximates it with Chebyshev polynomials, and uses
+            FFT-based coefficients and spherical-Bessel integrals to produce the 3D
+            spectrum <code>Sℓ(k, k′)</code>. The optional theory-spectrum plot reads
+            <code>pk.npz</code>. By default, the intermediate <code>W_tilde</code>
+            is computed; setting <code>reuse = true</code> loads
+            <code>notebooks/bb_code/data/precomputed/W_tilde.npy</code> instead.
+          </p>
+          <p>
+            Each run writes numerical arrays (including the final
+            <code>S_lkk_gg.npy</code> spectrum), plots, and a run log to a timestamped
+            folder under <code>notebooks/out/runs/</code>. This page is separate from
+            the calculation: it is a static HTML/JavaScript viewer for selected
+            precomputed figures. <code>demo/generate_data.py</code> exports those
+            figures from a run into <code>demo/assets/</code> and updates their
+            descriptions in <code>demo/data/figures.json</code>.
+          </p>
+        </div>
       </section>
 
       <section class="figures section-wrap" id="figures">
@@ -44,9 +80,9 @@
           <div class="controls">
             <label for="figureSelect">Figure</label>
             <select id="figureSelect">
-              <option value="heatmap-log.png" data-caption="Original Sℓ heatmap with logarithmic axes.">Sℓ heatmap — logarithmic scale</option>
-              <option value="ell-evolution.png" data-caption="Original normalized diagonal Sℓ evolution figure.">Diagonal Sℓ evolution</option>
-              <option value="w-kernel.png" data-caption="Original W(z) kernel figure.">W(z) kernel</option>
+              <option value="heatmap-log.png" data-caption="Normalized galaxy-kernel heatmap at fixed ℓ = 2." data-description="This is an intermediate calculation result, not the final Sℓ spectrum. The heatmap shows normalized kernel values for pairs of wavenumbers (k, k₁); both axes are logarithmic, and color indicates the signed amplitude.">Galaxy-kernel heatmap — logarithmic scale</option>
+              <option value="ell-evolution.png" data-caption="Diagonal Sℓ(k, k) curves across multipoles ℓ." data-description="Each curve shows Sℓ(k, k) for one multipole, with color identifying ℓ from 2 to 200. Each curve is normalized independently, so compare the shapes and scales of the peaks, not their absolute amplitudes.">Diagonal Sℓ evolution</option>
+              <option value="w-kernel.png" data-caption="Galaxy kernel W(z), the redshift-dependent weight used in the calculation." data-description="The kernel combines the galaxy distribution with bias, structure growth, distance, and expansion-rate factors. Its peak marks redshifts that receive the greatest weight; it is an intermediate calculation quantity, not the final spectrum.">Galaxy kernel W(z)</option>
             </select>
           </div>
 
@@ -57,7 +93,8 @@
               </a>
               <p id="figureStatus" class="figure-status" role="status" aria-live="polite"></p>
             </div>
-            <figcaption id="figureCaption">Original Sℓ heatmap with logarithmic axes.</figcaption>
+            <figcaption id="figureCaption">Normalized galaxy-kernel heatmap at fixed ℓ = 2.</figcaption>
+            <p id="figureDescription" class="figure-description">This is an intermediate calculation result, not the final Sℓ spectrum. The heatmap shows normalized kernel values for pairs of wavenumbers (k, k₁); both axes are logarithmic, and color indicates the signed amplitude.</p>
           </figure>
         </div>
         <noscript>The default figure is shown above. Enable JavaScript to choose another figure.</noscript>

@@ -16,25 +16,41 @@ DEFAULT_RUN = REPO_DIR / "notebooks/out/runs/run_2026_12_03_121530"
 FIGURES = [
     {
         "file": "heatmap-log.png",
-        "title": "Sℓ heatmap — logarithmic scale",
-        "alt": "Original S ell heatmap with logarithmic axes",
-        "caption": "Original Sℓ heatmap with logarithmic axes.",
+        "title": "Galaxy-kernel heatmap — logarithmic scale",
+        "alt": "Normalized galaxy-kernel heatmap at fixed multipole ell equals 2",
+        "caption": "Normalized galaxy-kernel heatmap at fixed ℓ = 2.",
+        "description": (
+            "This is an intermediate calculation result, not the final Sℓ spectrum. "
+            "The heatmap shows normalized kernel values for pairs of wavenumbers "
+            "(k, k₁); both axes are logarithmic, and color indicates the signed amplitude."
+        ),
         "source": "plots/Sl_plots/heatmaps/heatmap_k_k1_log.png",
         "max_width": 1600,
     },
     {
         "file": "ell-evolution.png",
         "title": "Diagonal Sℓ evolution",
-        "alt": "Original normalized diagonal S ell evolution figure",
-        "caption": "Original normalized diagonal Sℓ evolution figure.",
+        "alt": "Independently normalized diagonal S ell curves across multipoles from 2 to 200",
+        "caption": "Diagonal Sℓ(k, k) curves across multipoles ℓ.",
+        "description": (
+            "Each curve shows Sℓ(k, k) for one multipole, with color identifying ℓ "
+            "from 2 to 200. Each curve is normalized independently, so compare the "
+            "shapes and scales of the peaks, not their absolute amplitudes."
+        ),
         "source": "plots/Sl_plots/Sl_diagonal_ell_evolution_normalized.png",
         "max_width": 1800,
     },
     {
         "file": "w-kernel.png",
-        "title": "W(z) kernel",
-        "alt": "Original W of z kernel figure",
-        "caption": "Original W(z) kernel figure.",
+        "title": "Galaxy kernel W(z)",
+        "alt": "Galaxy kernel W of redshift, peaking near redshift 1.8",
+        "caption": "Galaxy kernel W(z), the redshift-dependent weight used in the calculation.",
+        "description": (
+            "The kernel combines the galaxy distribution with bias, structure growth, "
+            "distance, and expansion-rate factors. Its peak marks redshifts that receive "
+            "the greatest weight; it is an intermediate calculation quantity, not the "
+            "final spectrum."
+        ),
         "source": "plots/W/Wz.png",
         "max_width": 1200,
     },

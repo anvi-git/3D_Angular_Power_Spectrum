@@ -5,6 +5,7 @@ const figureLink = document.getElementById("figureLink");
 const figureImage = document.getElementById("figureImage");
 const figureStatus = document.getElementById("figureStatus");
 const figureCaption = document.getElementById("figureCaption");
+const figureDescription = document.getElementById("figureDescription");
 let figures = new Map();
 
 function showSelectedFigure() {
@@ -15,6 +16,7 @@ function showSelectedFigure() {
   figureImage.hidden = false;
   figureImage.alt = figure?.alt || option.textContent;
   figureCaption.textContent = figure?.caption || option.dataset.caption || option.textContent;
+  figureDescription.textContent = figure?.description || option.dataset.description || "";
   figureLink.href = path;
   figureLink.setAttribute("aria-label", `Open ${option.textContent} at full size`);
   figureImage.onload = () => {
