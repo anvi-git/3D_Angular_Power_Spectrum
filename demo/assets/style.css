@@ -33,8 +33,7 @@ button, select { font: inherit; }
 .hero {
   position: relative;
   overflow: hidden;
-  min-height: 440px;
-  padding: 91px max(8vw, calc((100vw - 1100px) / 2)) 82px;
+  padding: 78px max(8vw, calc((100vw - 1100px) / 2)) 34px;
   background: linear-gradient(115deg, #1a1a1a 0%, #050505 72%);
   border-bottom: 1px solid var(--line);
 }
@@ -91,7 +90,7 @@ noscript { display: block; padding: 14px; color: #ddd; }
   .site-header { padding: 17px 5vw; }
   .site-header nav { gap: 14px; }
   .site-header nav a { font-size: 11px; }
-  .hero { min-height: 390px; padding: 75px 7vw; }
+  .hero { padding: 62px 7vw 28px; }
   .section-heading, .code-section, .run-section, .documents { display: block; }
   .code-copy { margin-top: 22px; }
   .section-note { margin: 16px 0 0; }
