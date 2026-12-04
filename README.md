@@ -1,6 +1,6 @@
 # Beyond-BLAST
 
-This project extends the [BLAST code](https://github.com/sofiachiarenza/blast_paper) to compute the 3D angular power spectrum. Some of the modules are taken from the original BLAST work: [Chiarenza et al. (2024)](https://arxiv.org/abs/2410.03632).
+This project extends the BLAST code to compute the 3D angular power spectrum. Some of the modules are taken from the original BLAST work: [Chiarenza et al. (2024)](https://arxiv.org/abs/2410.03632).
 
 ## What this code does, in theory
 
